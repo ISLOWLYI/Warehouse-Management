@@ -30,8 +30,8 @@ class WarehouseUsersController < ApplicationController
     )
 
     if warehouse_user.save
-      # In production, send invitation email with token
-      flash[:notice] = "Приглашение отправлено на #{email}. Токен: #{warehouse_user.invitation_token}"
+      InvitationMailer.invite(warehouse_user).deliver_now
+      flash[:notice] = "Приглашение отправлено на #{email}."
     else
       flash[:alert] = "Ошибка при отправке приглашения: #{warehouse_user.errors.full_messages.join(', ')}"
     end

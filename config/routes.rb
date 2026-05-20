@@ -27,4 +27,9 @@ Rails.application.routes.draw do
   end
 
   get "about", to: "home#about"
+
+  resources :logs, only: [:index]
+
+  get "invitations/accept", to: "invitations#accept", as: :accept_invitation
+  post "invitations/complete", to: "invitations#complete", as: :complete_invitation
 end

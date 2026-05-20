@@ -1,0 +1,8 @@
+<h1 class="text-2xl font-bold mb-4">Приглашение в склад</h1>
+<p>Здравствуйте!</p>
+<p>Вы приглашены присоединиться к складу <strong><%= @warehouse.name %></strong>.</p>
+<p>Для активации аккаунта перейдите по ссылке ниже:</p>
+<p class="mt-4">
+  <%= link_to "Принять приглашение", accept_invitation_url(token: @token), class: "inline-block bg-[#2F6B3F] text-white px-6 py-3 rounded-md font-medium" %>
+</p>
+<p class="text-sm text-gray-500 mt-4">Если вы не ожидали это письмо, просто проигнорируйте его.</p>

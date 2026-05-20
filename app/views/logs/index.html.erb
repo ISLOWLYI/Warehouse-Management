@@ -1,0 +1,66 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-900">Логи операций</h1>
+      <p class="text-gray-600 text-sm mt-1">История изменений товаров</p>
+    </div>
+    <%= link_to "Экспорт CSV", logs_path(format: :csv, warehouse_id: params[:warehouse_id], action_type: params[:action_type]), class: "bg-[#2F6B3F] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#1e4d2e] transition" %>
+  </div>
+
+  <!-- Filters -->
+  <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-100 mb-6">
+    <%= form_with url: logs_path, method: :get, local: true, class: "flex flex-wrap gap-3 items-end" do |f| %>
+      <div>
+        <%= label_tag :warehouse_id, "Склад", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= select_tag :warehouse_id, options_for_select([["Все", ""]] + Warehouse.all.pluck(:name, :id), params[:warehouse_id]), class: "border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-[#2F6B3F]" %>
+      </div>
+      <div>
+        <%= label_tag :action_type, "Действие", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= select_tag :action_type, options_for_select([["Все", ""], ["Создание", "create"], ["Изменение", "update"], ["Удаление", "destroy"]], params[:action_type]), class: "border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-[#2F6B3F]" %>
+      </div>
+      <%= submit_tag "Применить", class: "bg-gray-800 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-900 transition" %>
+      <%= link_to "Сбросить", logs_path, class: "text-gray-500 hover:text-gray-700 text-sm px-2 py-2" %>
+    <% end %>
+  </div>
+
+  <!-- Logs Table -->
+  <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Время</th>
+            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Склад</th>
+            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Действие</th>
+            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Артикул</th>
+            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Название</th>
+            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Пользователь</th>
+            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Детали</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-100">
+          <% @logs.each do |log| %>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-3 text-sm text-gray-600"><%= log.created_at.strftime("%d.%m.%Y %H:%M") %></td>
+              <td class="px-4 py-3 text-sm text-gray-900 font-medium"><%= log.warehouse&.name %></td>
+              <td class="px-4 py-3">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium <%= log.action == 'create' ? 'bg-green-100 text-green-800' : log.action == 'update' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800' %>">
+                  <%= log.action == 'create' ? 'Создание' : log.action == 'update' ? 'Изменение' : 'Удаление' %>
+                </span>
+              </td>
+              <td class="px-4 py-3 text-sm text-gray-900 font-mono"><%= log.sku %></td>
+              <td class="px-4 py-3 text-sm text-gray-700"><%= log.product&.name %></td>
+              <td class="px-4 py-3 text-sm text-gray-600"><%= log.user&.email %></td>
+              <td class="px-4 py-3 text-sm text-gray-500 max-w-xs truncate" title="<%= log.details %>"><%= log.details %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <% if @logs.empty? %>
+      <div class="p-8 text-center text-gray-500">
+        Логи не найдены.
+      </div>
+    <% end %>
+  </div>
+</div>
