@@ -95,7 +95,7 @@ class ProductsController < ApplicationController
 
   def log_action(action, product, details = nil)
     ProductLog.create!(
-      product: product,
+      product_sku: product.sku,
       warehouse: @warehouse,
       user: current_user,
       sku: product.sku,

@@ -2,7 +2,7 @@ class Product < ApplicationRecord
   self.primary_key = :sku
 
   belongs_to :warehouse
-  has_many :product_logs, dependent: :nullify
+  has_many :product_logs, dependent: :nullify, foreign_key: 'product_sku', primary_key: 'sku'
 
   enum :status, { active: 0, inactive: 1, archived: 2 }
 

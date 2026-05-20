@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_19_220100) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_20_141000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -42,6 +42,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_19_220100) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "product_logs", force: :cascade do |t|
+    t.string "action", null: false
+    t.datetime "created_at", null: false
+    t.text "details"
+    t.string "product_sku"
+    t.string "sku"
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.bigint "warehouse_id", null: false
+    t.index ["action"], name: "index_product_logs_on_action"
+    t.index ["created_at"], name: "index_product_logs_on_created_at"
+    t.index ["product_sku"], name: "index_product_logs_on_product_sku"
+    t.index ["user_id"], name: "index_product_logs_on_user_id"
+    t.index ["warehouse_id"], name: "index_product_logs_on_warehouse_id"
+  end
+
   create_table "products", primary_key: "sku", id: :string, force: :cascade do |t|
     t.string "category", null: false
     t.datetime "created_at", null: false
@@ -49,6 +65,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_19_220100) do
     t.string "name", null: false
     t.integer "quantity", default: 0, null: false
     t.integer "status", default: 0, null: false
+    t.string "unit_of_measure", default: "шт", null: false
     t.datetime "updated_at", null: false
     t.bigint "warehouse_id", null: false
     t.index ["warehouse_id"], name: "index_products_on_warehouse_id"
@@ -95,6 +112,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_19_220100) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "product_logs", "products", column: "product_sku", primary_key: "sku"
+  add_foreign_key "product_logs", "users"
+  add_foreign_key "product_logs", "warehouses"
   add_foreign_key "products", "warehouses"
   add_foreign_key "warehouse_users", "users"
   add_foreign_key "warehouse_users", "warehouses"

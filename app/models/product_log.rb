@@ -1,5 +1,5 @@
 class ProductLog < ApplicationRecord
-  belongs_to :product, optional: true
+  belongs_to :product, optional: true, foreign_key: 'product_sku', primary_key: 'sku'
   belongs_to :warehouse
   belongs_to :user
 
