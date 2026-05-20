@@ -1,14 +1,9 @@
 class WarehousesController < ApplicationController
   before_action :set_warehouse, only: [:show, :edit, :update, :destroy, :map]
   before_action :require_admin!, only: [:new, :create, :edit, :update, :destroy]
-  skip_before_action :authenticate_user!, only: [:index]
 
   def index
-    if user_signed_in?
-      @warehouses = current_user.warehouses.includes(:warehouse_users)
-    else
-      @warehouses = []
-    end
+    @warehouses = current_user.warehouses.includes(:warehouse_users)
   end
 
   def show

@@ -34,12 +34,12 @@ if Rails.env.development?
 
   # Create products
   products_data = [
-    { sku: "SKU-001", name: "Ноутбук Dell XPS 13", category: "Электроника", quantity: 25, location: "1/2/3", status: :active },
-    { sku: "SKU-002", name: "Монитор Samsung 27\"", category: "Электроника", quantity: 12, location: "1/3/1", status: :active },
-    { sku: "SKU-003", name: "Клавиатура Logitech MX", category: "Периферия", quantity: 40, location: "2/1/5", status: :active },
-    { sku: "SKU-004", name: "Мышь Logitech MX Master", category: "Периферия", quantity: 35, location: "2/1/6", status: :active },
-    { sku: "SKU-005", name: "Кабель USB-C 2м", category: "Аксессуары", quantity: 100, location: "3/4/2", status: :active },
-    { sku: "SKU-006", name: "Док-станция Dell", category: "Аксессуары", quantity: 8, location: "1/2/4", status: :inactive },
+    { sku: "SKU-001", name: "Ноутбук Dell XPS 13", category: "Электроника", quantity: 25, unit_of_measure: "шт", location: "1/2/3", status: :active },
+    { sku: "SKU-002", name: "Монитор Samsung 27\"", category: "Электроника", quantity: 12, unit_of_measure: "шт", location: "1/3/1", status: :active },
+    { sku: "SKU-003", name: "Клавиатура Logitech MX", category: "Периферия", quantity: 40, unit_of_measure: "шт", location: "2/1/5", status: :active },
+    { sku: "SKU-004", name: "Мышь Logitech MX Master", category: "Периферия", quantity: 35, unit_of_measure: "шт", location: "2/1/6", status: :active },
+    { sku: "SKU-005", name: "Кабель USB-C 2м", category: "Аксессуары", quantity: 100, unit_of_measure: "шт", location: "3/4/2", status: :active },
+    { sku: "SKU-006", name: "Док-станция Dell", category: "Аксессуары", quantity: 8, unit_of_measure: "шт", location: "1/2/4", status: :inactive },
   ]
 
   products_data.each do |data|
