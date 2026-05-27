@@ -60,17 +60,6 @@ docker compose exec web bin/rails db:drop db:create db:migrate db:seed
 
 ## GitHub Codespaces
 
-В `config/environments/development.rb` добавить для работы через туннель:
+При запуске в GitHub Codespaces всё настраивается автоматически — хост, порты, LetterOpener.
 
-```ruby
-# Разрешаем домены GitHub Codespaces
-config.hosts << ".app.github.dev"
-config.hosts << "localhost"
-
-# Отключаем проверку Origin заголовка для CSRF
-config.action_controller.forgery_protection_origin_check = false
-
-# Доверяем всем прокси
-require 'ipaddr'
-config.action_dispatch.trusted_proxies = [IPAddr.new("0.0.0.0/0")]
-```
+Письма (приглашения) доступны по адресу: `/letter_opener` от корня приложения (например `https://xxx-3000.githubpreview.dev/letter_opener`).

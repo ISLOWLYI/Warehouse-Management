@@ -38,11 +38,29 @@ Rails.application.configure do
   config.action_mailer.perform_caching = false
 
   # Set localhost to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
+  # Автоматически подстраивается под GitHub Codespaces.
+  host = if ENV["CODESPACE_NAME"]
+    port = ENV.fetch("APP_PORT", 3000)
+    "#{ENV["CODESPACE_NAME"]}-#{port}.githubpreview.dev"
+  else
+    ENV.fetch("APP_HOST", "localhost")
+  end
+  port = ENV["CODESPACE_NAME"] ? nil : ENV.fetch("APP_PORT", 3000)
+  config.action_mailer.default_url_options = { host: host, port: port }.compact
+  config.action_mailer.asset_host = "http://#{host}#{":#{port}" if port}"
 
   # Letter opener for development emails
   config.action_mailer.delivery_method = :letter_opener
   config.action_mailer.perform_deliveries = true
+
+  # GitHub Codespaces support
+  if ENV["CODESPACE_NAME"]
+    config.hosts << ".githubpreview.dev"
+    config.hosts << ".app.github.dev"
+    config.action_controller.forgery_protection_origin_check = false
+    require "ipaddr"
+    config.action_dispatch.trusted_proxies = [IPAddr.new("0.0.0.0/0")]
+  end
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
