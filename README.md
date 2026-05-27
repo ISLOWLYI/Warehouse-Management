@@ -7,6 +7,7 @@ docker compose up --build
 ```
 
 Приложение: http://localhost:3000
+Просмотр отправленных писем (в разработке): http://localhost:3000/letter_opener
 
 ## Миграции и демо-данные
 
@@ -45,7 +46,13 @@ docker compose exec web bin/rails db:migrate
 docker compose exec -e RAILS_ENV=test web bundle exec rails test
 ```
 
-Сброс БД:
+Сброс БД (полная пересборка):
+
+```bash
+docker compose down -v && docker compose up --build
+```
+
+Сброс БД (без пересборки):
 
 ```bash
 docker compose exec web bin/rails db:drop db:create db:migrate db:seed

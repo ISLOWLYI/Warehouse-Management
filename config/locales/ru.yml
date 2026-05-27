@@ -1,4 +1,11 @@
 ru:
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            password:
+              too_short: "недостаточно символов (минимум %{count})"
   roles:
     admin: Администратор
     worker: Работник
