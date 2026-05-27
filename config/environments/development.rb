@@ -41,7 +41,7 @@ Rails.application.configure do
   # Автоматически подстраивается под GitHub Codespaces.
   host = if ENV["CODESPACE_NAME"].present?
     port = ENV.fetch("APP_PORT", 3000)
-    "#{ENV["CODESPACE_NAME"]}-#{port}.githubpreview.dev"
+    "#{ENV["CODESPACE_NAME"]}-#{port}.#{ENV.fetch("CODESPACE_DOMAIN", "app.github.dev")}"
   else
     ENV.fetch("APP_HOST", "localhost")
   end

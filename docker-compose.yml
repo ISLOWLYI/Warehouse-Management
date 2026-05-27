@@ -29,6 +29,7 @@ services:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/app_development
       RAILS_ENV: development
       CODESPACE_NAME: ${CODESPACE_NAME:-}
+      CODESPACE_DOMAIN: ${CODESPACE_DOMAIN:-app.github.dev}
       APP_PORT: ${APP_PORT:-3000}
     depends_on:
       db:
