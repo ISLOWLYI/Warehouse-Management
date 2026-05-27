@@ -39,13 +39,13 @@ Rails.application.configure do
 
   # Set localhost to be used by links generated in mailer templates.
   # Автоматически подстраивается под GitHub Codespaces.
-  host = if ENV["CODESPACE_NAME"]
+  host = if ENV["CODESPACE_NAME"].present?
     port = ENV.fetch("APP_PORT", 3000)
     "#{ENV["CODESPACE_NAME"]}-#{port}.githubpreview.dev"
   else
     ENV.fetch("APP_HOST", "localhost")
   end
-  port = ENV["CODESPACE_NAME"] ? nil : ENV.fetch("APP_PORT", 3000)
+  port = ENV["CODESPACE_NAME"].present? ? nil : ENV.fetch("APP_PORT", 3000)
   config.action_mailer.default_url_options = { host: host, port: port }.compact
   config.action_mailer.asset_host = "http://#{host}#{":#{port}" if port}"
 
@@ -54,7 +54,7 @@ Rails.application.configure do
   config.action_mailer.perform_deliveries = true
 
   # GitHub Codespaces support
-  if ENV["CODESPACE_NAME"]
+  if ENV["CODESPACE_NAME"].present?
     config.hosts << ".githubpreview.dev"
     config.hosts << ".app.github.dev"
     config.action_controller.forgery_protection_origin_check = false
