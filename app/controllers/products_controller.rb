@@ -1,8 +1,8 @@
 class ProductsController < ApplicationController
   before_action :set_warehouse
-  before_action :set_product, only: [:show, :edit, :update, :destroy]
+  before_action :set_product, only: [:show, :edit, :update, :destroy, :write_off, :add_stock]
   before_action :require_admin!, only: [:new, :create, :edit, :update, :destroy]
-  skip_before_action :require_admin!, only: [:index, :show]
+  skip_before_action :require_admin!, only: [:index, :show, :write_off, :add_stock]
 
   def index
     @products = @warehouse.products
@@ -73,6 +73,36 @@ class ProductsController < ApplicationController
     @product.destroy
     flash[:notice] = "Товар удален."
     redirect_to warehouse_products_path(@warehouse)
+  end
+
+  def write_off
+    quantity = params[:quantity].to_i
+    if quantity <= 0
+      flash[:alert] = "Количество должно быть больше 0."
+      redirect_to warehouse_product_path(@warehouse, @product) and return
+    end
+    if quantity > @product.quantity
+      flash[:alert] = "Недостаточно товара на складе. Доступно: #{@product.quantity} #{@product.unit_of_measure}."
+      redirect_to warehouse_product_path(@warehouse, @product) and return
+    end
+    old_qty = @product.quantity
+    @product.decrement!(:quantity, quantity)
+    log_action(:write_off, @product, "Списано #{quantity} #{@product.unit_of_measure}. Было: #{old_qty}, стало: #{@product.quantity}")
+    flash[:notice] = "Списано #{quantity} #{@product.unit_of_measure} товара «#{@product.name}»."
+    redirect_to warehouse_product_path(@warehouse, @product)
+  end
+
+  def add_stock
+    quantity = params[:quantity].to_i
+    if quantity <= 0
+      flash[:alert] = "Количество должно быть больше 0."
+      redirect_to warehouse_product_path(@warehouse, @product) and return
+    end
+    old_qty = @product.quantity
+    @product.increment!(:quantity, quantity)
+    log_action(:add_stock, @product, "Добавлено #{quantity} #{@product.unit_of_measure}. Было: #{old_qty}, стало: #{@product.quantity}")
+    flash[:notice] = "Добавлено #{quantity} #{@product.unit_of_measure} к товару «#{@product.name}»."
+    redirect_to warehouse_product_path(@warehouse, @product)
   end
 
   private

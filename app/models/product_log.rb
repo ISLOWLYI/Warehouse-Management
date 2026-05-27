@@ -3,7 +3,7 @@ class ProductLog < ApplicationRecord
   belongs_to :warehouse
   belongs_to :user
 
-  validates :action, presence: true, inclusion: { in: %w[create update destroy] }
+  validates :action, presence: true, inclusion: { in: %w[create update destroy write_off add_stock] }
   validates :warehouse, presence: true
   validates :user, presence: true
 

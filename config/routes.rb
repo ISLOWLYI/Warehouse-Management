@@ -13,7 +13,12 @@ Rails.application.routes.draw do
   root "home#index"
 
   resources :warehouses do
-    resources :products
+    resources :products do
+      member do
+        patch :write_off
+        patch :add_stock
+      end
+    end
     resources :warehouse_users, path: "users", only: [:index, :create, :update, :destroy] do
       member do
         patch :deactivate

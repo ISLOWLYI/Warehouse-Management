@@ -75,6 +75,8 @@
               </td>
               <td class="px-4 py-3 text-right text-sm font-medium">
                 <%= link_to "Просмотр", warehouse_product_path(@warehouse, product), class: "text-[#2F6B3F] hover:text-[#1e4d2e] mr-3" %>
+                <%= link_to "Списать", warehouse_product_path(@warehouse, product, anchor: "write-off"), class: "text-orange-600 hover:text-orange-900 mr-3" %>
+                <%= link_to "Добавить", warehouse_product_path(@warehouse, product, anchor: "add-stock"), class: "text-blue-600 hover:text-blue-900 mr-3" %>
                 <%= link_to "Изменить", edit_warehouse_product_path(@warehouse, product), class: "text-indigo-600 hover:text-indigo-900 mr-3" %>
                 <%= link_to "Удалить", warehouse_product_path(@warehouse, product), data: { turbo_method: :delete, turbo_confirm: "Удалить товар #{product.name}?" }, class: "text-red-600 hover:text-red-900" %>
               </td>

@@ -39,5 +39,31 @@
       <%= link_to "Карта склада", map_warehouse_path(@warehouse, zone: @product.location&.split('/')&.at(0), rack: @product.location&.split('/')&.at(1), spot: @product.location&.split('/')&.at(2)), class: "bg-[#2F6B3F] text-white px-6 py-2 rounded-md font-medium hover:bg-green-700 transition" %>
       <%= link_to "Удалить", warehouse_product_path(@warehouse, @product), data: { turbo_method: :delete, turbo_confirm: "Удалить товар?" }, class: "bg-red-600 text-white px-6 py-2 rounded-md font-medium hover:bg-red-700 transition" %>
     </div>
+
+    <hr class="my-6 border-gray-200">
+
+    <!-- Write-off form -->
+    <div id="write-off" class="mb-4">
+      <h3 class="text-lg font-semibold text-gray-800 mb-2">Списание товара</h3>
+      <%= form_with url: write_off_warehouse_product_path(@warehouse, @product), method: :patch, local: true, data: { turbo: false }, class: "flex flex-wrap items-end gap-3" do |f| %>
+        <div>
+          <%= label_tag :quantity, "Количество для списания", class: "block text-xs font-medium text-gray-500 mb-1" %>
+          <%= number_field_tag :quantity, nil, min: 1, max: @product.quantity, required: true, class: "border border-gray-300 rounded-md px-3 py-2 text-sm w-32 focus:ring-2 focus:ring-[#2F6B3F]" %>
+        </div>
+        <%= f.submit "Списать", class: "bg-orange-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-orange-700 transition", data: { turbo_confirm: "Списать товар «#{@product.name}»?" } %>
+      <% end %>
+    </div>
+
+    <!-- Add stock form -->
+    <div id="add-stock">
+      <h3 class="text-lg font-semibold text-gray-800 mb-2">Добавление товара</h3>
+      <%= form_with url: add_stock_warehouse_product_path(@warehouse, @product), method: :patch, local: true, data: { turbo: false }, class: "flex flex-wrap items-end gap-3" do |f| %>
+        <div>
+          <%= label_tag :quantity, "Количество для добавления", class: "block text-xs font-medium text-gray-500 mb-1" %>
+          <%= number_field_tag :quantity, nil, min: 1, required: true, class: "border border-gray-300 rounded-md px-3 py-2 text-sm w-32 focus:ring-2 focus:ring-[#2F6B3F]" %>
+        </div>
+        <%= f.submit "Добавить", class: "bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition" %>
+      <% end %>
+    </div>
   </div>
 </div>
