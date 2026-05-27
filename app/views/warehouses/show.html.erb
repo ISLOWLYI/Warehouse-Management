@@ -10,6 +10,7 @@
         <%= link_to "Карта склада", map_warehouse_path(@warehouse), class: "bg-[#FFD27F]/20 text-[#2F6B3F] px-4 py-2 rounded-md text-sm font-medium hover:bg-[#FFD27F]/30 transition" %>
         <%= link_to "Участники", warehouse_warehouse_users_path(@warehouse), class: "bg-[#FFD27F]/20 text-[#2F6B3F] px-4 py-2 rounded-md text-sm font-medium hover:bg-[#FFD27F]/30 transition" %>
         <%= link_to "Редактировать", edit_warehouse_path(@warehouse), class: "bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition" %>
+        <%= link_to "Удалить", warehouse_path(@warehouse), data: { turbo_method: :delete, turbo_confirm: "Удалить склад «#{@warehouse.name}»? Это удалит все товары и данные." }, class: "bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-red-700 transition" %>
       </div>
     </div>
   </div>
