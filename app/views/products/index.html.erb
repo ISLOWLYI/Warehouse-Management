@@ -5,7 +5,9 @@
       <p class="text-gray-600 text-sm mt-1"><%= @warehouse.name %></p>
     </div>
     <div class="flex flex-wrap gap-2">
-      <%= link_to "+ Добавить товар", new_warehouse_product_path(@warehouse), class: "bg-[#2F6B3F] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#1e4d2e] transition" %>
+      <% if admin_in_warehouse?(@warehouse) %>
+        <%= link_to "+ Добавить товар", new_warehouse_product_path(@warehouse), class: "bg-[#2F6B3F] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#1e4d2e] transition" %>
+      <% end %>
       <%= link_to "← Назад к складу", warehouse_path(@warehouse), class: "bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 transition" %>
     </div>
   </div>
@@ -77,8 +79,10 @@
                 <%= link_to "Просмотр", warehouse_product_path(@warehouse, product), class: "text-[#2F6B3F] hover:text-[#1e4d2e] mr-3" %>
                 <%= link_to "Списать", warehouse_product_path(@warehouse, product, anchor: "write-off"), class: "text-orange-600 hover:text-orange-900 mr-3" %>
                 <%= link_to "Добавить", warehouse_product_path(@warehouse, product, anchor: "add-stock"), class: "text-blue-600 hover:text-blue-900 mr-3" %>
-                <%= link_to "Изменить", edit_warehouse_product_path(@warehouse, product), class: "text-indigo-600 hover:text-indigo-900 mr-3" %>
-                <%= link_to "Удалить", warehouse_product_path(@warehouse, product), data: { turbo_method: :delete, turbo_confirm: "Удалить товар #{product.name}?" }, class: "text-red-600 hover:text-red-900" %>
+                <% if admin_in_warehouse?(@warehouse) %>
+                  <%= link_to "Изменить", edit_warehouse_product_path(@warehouse, product), class: "text-indigo-600 hover:text-indigo-900 mr-3" %>
+                  <%= link_to "Удалить", warehouse_product_path(@warehouse, product), data: { turbo_method: :delete, turbo_confirm: "Удалить товар #{product.name}?" }, class: "text-red-600 hover:text-red-900" %>
+                <% end %>
               </td>
             </tr>
           <% end %>
@@ -97,7 +101,7 @@
     </div>
     <% if @products.empty? %>
       <div class="p-8 text-center text-gray-500">
-        Товары не найдены. <%= link_to "Добавить товар", new_warehouse_product_path(@warehouse), class: "text-[#2F6B3F] hover:underline" %>
+        Товары не найдены. <% if admin_in_warehouse?(@warehouse) %><%= link_to "Добавить товар", new_warehouse_product_path(@warehouse), class: "text-[#2F6B3F] hover:underline" %><% end %>
       </div>
     <% end %>
   </div>

@@ -10,7 +10,7 @@
   </div>
 
   <!-- Invite Form -->
-  <% if current_user.admin? %>
+  <% if admin_in_warehouse?(@warehouse) %>
     <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 mb-8">
       <h2 class="text-lg font-semibold text-gray-900 mb-4">Пригласить участника</h2>
       <%= form_with url: invite_warehouse_warehouse_users_path(@warehouse), method: :post, local: true, class: "flex flex-wrap gap-3 items-end", data: { turbo: false } do |f| %>
@@ -52,7 +52,7 @@
                 </div>
               </td>
               <td class="px-4 py-3">
-                <% if current_user.admin? && wu.user != current_user %>
+                <% if admin_in_warehouse?(@warehouse) && wu.user != current_user %>
                   <%= form_with url: update_role_warehouse_warehouse_user_path(@warehouse, wu), method: :patch, local: true, class: "inline" do |f| %>
                     <%= select_tag :role, options_for_select([["Админ", "admin"], ["Работник", "worker"], ["Поставщик", "supplier"]], wu.role), onchange: "this.form.submit()", class: "text-sm border border-gray-300 rounded-md px-2 py-1" %>
                   <% end %>
@@ -68,7 +68,7 @@
                 </span>
               </td>
               <td class="px-4 py-3 text-right text-sm font-medium">
-                <% if current_user.admin? && wu.user != current_user %>
+                <% if admin_in_warehouse?(@warehouse) && wu.user != current_user %>
                   <% if wu.active? %>
                     <%= link_to "Деактивировать", deactivate_warehouse_warehouse_user_path(@warehouse, wu), data: { turbo_method: :patch, turbo_confirm: "Деактивировать пользователя?" }, class: "text-yellow-600 hover:text-yellow-900 mr-3" %>
                   <% end %>

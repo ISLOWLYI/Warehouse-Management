@@ -27,7 +27,7 @@
           <%= link_to "О нас", about_path, class: "px-3 py-2 rounded-md text-sm font-medium #{current_page?(about_path) ? 'bg-[#1e4d2e] text-white' : 'text-[#FFD27F] hover:bg-[#1e4d2e] hover:text-white'} transition" %>
           <% if user_signed_in? %>
             <%= link_to "Склады", warehouses_path, class: "px-3 py-2 rounded-md text-sm font-medium #{request.path&.start_with?('/warehouses') ? 'bg-[#1e4d2e] text-white' : 'text-[#FFD27F] hover:bg-[#1e4d2e] hover:text-white'} transition" %>
-            <% if current_user.admin? %>
+            <% if current_user.admin? || current_user.warehouse_users.exists?(role: :admin, active: true) %>
               <%= link_to "Логи", logs_path, class: "px-3 py-2 rounded-md text-sm font-medium #{current_page?(logs_path) ? 'bg-[#1e4d2e] text-white' : 'text-[#FFD27F] hover:bg-[#1e4d2e] hover:text-white'} transition" %>
             <% end %>
             <div class="flex items-center gap-3 ml-4 pl-4 border-l border-[#1e4d2e]">
@@ -56,7 +56,7 @@
         <%= link_to "О нас", about_path, class: "block px-3 py-2 rounded-md text-base font-medium text-[#FFD27F] hover:bg-[#1e4d2e] hover:text-white" %>
         <% if user_signed_in? %>
           <%= link_to "Склады", warehouses_path, class: "block px-3 py-2 rounded-md text-base font-medium text-[#FFD27F] hover:bg-[#1e4d2e] hover:text-white" %>
-          <% if current_user.admin? %>
+          <% if current_user.admin? || current_user.warehouse_users.exists?(role: :admin, active: true) %>
             <%= link_to "Логи", logs_path, class: "block px-3 py-2 rounded-md text-base font-medium text-[#FFD27F] hover:bg-[#1e4d2e] hover:text-white" %>
           <% end %>
           <%= link_to "Профиль", edit_user_registration_path, class: "block px-3 py-2 rounded-md text-base font-medium text-[#FFD27F] hover:bg-[#1e4d2e] hover:text-white" %>
