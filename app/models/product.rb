@@ -20,11 +20,11 @@ class Product < ApplicationRecord
     zone, rack, _spot = location.split("/").map(&:to_i)
 
     if warehouse.zones_count.positive? && zone > warehouse.zones_count
-      errors.add(:location, "зона #{zone} не существует. Допустимые зоны: 1–#{warehouse.zones_count}")
+      errors.add(:base, "Зона #{zone} не существует. Допустимые зоны: 1–#{warehouse.zones_count}")
     end
 
     if warehouse.racks_count.positive? && rack > warehouse.racks_count
-      errors.add(:location, "стеллаж #{rack} не существует. Допустимые стеллажи: 1–#{warehouse.racks_count}")
+      errors.add(:base, "Стеллаж #{rack} не существует. Допустимые стеллажи: 1–#{warehouse.racks_count}")
     end
   end
 end
